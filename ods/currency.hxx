@@ -18,6 +18,7 @@ enum class CurrencyId : u16 {
 	XBT,
 	ETH,
 	SEK,
+	XNO, // Nano
 };
 
 struct ODS_API Currency {
