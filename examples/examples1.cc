@@ -3,6 +3,7 @@
 #include "util.hh"
 
 #include <ods/ods>
+#include <ods/io.hh>
 #include <ods/inst/SvgDesc.hpp>
 #include <ods/inst/SvgTitle.hpp>
 #include <ods/inst/NumberBooleanStyle.hpp>
@@ -15,6 +16,45 @@
 #include <ods/inst/NumberYear.hpp>
 
 #include <QSize>
+
+void GenTloo() {
+	
+	
+	ods::ByteArray buffer;
+	QString filepath = QDir::home().filePath("spreadsheet.txt");
+	mtl_printq(filepath);
+	ods::io::ReadParams rp = {};
+	rp.can_rely = ods::io::CanRelyOnStatxSize::Yes;
+	mtl_check_void(ods::io::ReadFile(filepath, buffer, rp));
+	
+	QString contents = buffer.toString();
+	const char *sep_section = "\n==========\n";
+	const char *sep = "----\n";
+	
+	auto *book = ods::Book::New();
+	ods::AutoDelete<ods::Book*> ad(book);
+	auto *spreadsheet = book->spreadsheet();
+	auto *sheet = spreadsheet->NewSheet("Sheet1");
+	
+	cauto lines = contents.split(sep_section);
+	int next_row = 0;
+	for (cauto line: lines) {
+		if (line.isEmpty()) {
+			continue;
+		}
+		cauto details = line.split(sep);
+		ods::Row *row = sheet->NewRowAt(next_row);
+		mtl_check_void(row);
+		next_row++;
+		for (int i = 0; i < details.size(); i++) {
+			auto *cell = row->NewCellAt(i);
+			cell->SetValue(details[i]);
+		}
+	}
+	
+	
+	util::Save(book, "tloo.ods");
+}
 
 void TestBugDec2025() {
 	auto *book = ods::Book::New();
@@ -141,21 +181,6 @@ void CopyAnOdsFile()
 		return;
 	}
 }
-
-/** void ReadWriteNDFF(QStringView full_path)
-{
-	ods::Book *book = ods::Book::FromNDFF(full_path);
-	if (!book)
-	{
-		mtl_warn("ods::Book == NULL");
-		return;
-	}
-	
-	book->ndff_enabled(true);
-	book->dev_mode(true);
-	ods::AutoDelete<ods::Book*> ad(book);
-	util::Save(book);
-} **/
 
 void SetColumnWidths()
 {

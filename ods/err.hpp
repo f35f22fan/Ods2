@@ -103,6 +103,13 @@
 	}\
 }
 
+#define mtl_check(flag) {\
+if (!(flag)) {\
+		mtl_trace();\
+		return false;\
+}\
+}
+
 #define MTL_CHECK_VOID(flag) {\
 	if (!(flag)) {\
 		mtl_trace();\
@@ -110,11 +117,18 @@
 	}\
 }
 
+#define mtl_check_void(flag) {\
+if (!(flag)) {\
+		mtl_trace();\
+		return;\
+}\
+}
+
 #define MTL_CHECK_NULL(flag) {\
-	if (!(flag)) {\
+if (!(flag)) {\
 		mtl_trace();\
 		return nullptr;\
-	}\
+}\
 }
 
 #define MTL_CHECK_ARG(flag, ret) {\

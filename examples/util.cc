@@ -13,19 +13,17 @@ QString FindFile(const QString &file_name)
 	QString full_path = QString(ODS2_TEST_DIR)
 		+ QLatin1String("/examples/test_files/") + file_name;
 	
-	auto ba = full_path.toLocal8Bit();
-	
 	if (QFile(full_path).exists())
 	{
-		mtl_info("Using file: %s", ba.data());
+		mtl_info("Using file: %s", qPrintable(full_path));
 		return full_path;
 	}
 	
-	mtl_warn("File not found: %s", ba.data());
+	mtl_warn("File not found: %s", qPrintable(full_path));
 	return QString();
 }
 
-void PrintBorder(ods::Cell *cell, const int row, const int col_index)
+void PrintBorder(ods::Cell *cell, cint row, cint col_index)
 {
 	mtl_info("Cell at %d:%d...", row, col_index);
 	
@@ -185,7 +183,7 @@ void PrintWidth(ods::inst::TableTableColumn *col, const ods::MustHave mh)
 			}
 		}
 
-		const int size = style->nodes()->size();
+		cint size = style->nodes()->size();
 		mtl_warn("No table column properties, nodes count: %d", size);
 		return;
 	}
@@ -204,7 +202,7 @@ void PrintWidth(ods::inst::TableTableColumn *col, const ods::MustHave mh)
 
 void Save(ods::Book *book, const char *file_name)
 {
-	MTL_CHECK_VOID(book != nullptr);
+	mtl_check_void(book);
 	QString name = file_name ? file_name : "out.ods";
 	QFile file(QDir::home().filePath(name));
 	QString err;
