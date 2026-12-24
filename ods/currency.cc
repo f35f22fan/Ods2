@@ -13,6 +13,7 @@ const QString StrJPY = QStringLiteral("JPY");
 const QString StrXBT = QStringLiteral("XBT");
 const QString StrETH = QStringLiteral("ETH");
 const QString StrSEK = QStringLiteral("SEK"); // Swedish krona
+const QString StrXNO = QStringLiteral("XNO"); // Nano
 
 Currency*
 Currency::Clone() {
@@ -33,6 +34,7 @@ static const QString SYMBOL_JPY = QStringLiteral("¥");
 static const QString SYMBOL_XBT = QStringLiteral("₿");
 static const QString SYMBOL_ETH = QStringLiteral("Ξ");
 static const QString SYMBOL_SEK = QStringLiteral("kr"); // Swedish krona
+static const QString SYMBOL_XNO = QStringLiteral("Ӿ"); // Nano (XNO) sign, U+04FE
 
 CurrencyInfo info(const CurrencyId &id)
 {
@@ -46,6 +48,7 @@ CurrencyInfo info(const CurrencyId &id)
 	case CurrencyId::XBT: return CurrencyInfo{StrXBT, SYMBOL_XBT};
 	case CurrencyId::ETH: return CurrencyInfo{StrETH, SYMBOL_ETH};
 	case CurrencyId::SEK: return CurrencyInfo{StrSEK, SYMBOL_SEK};
+	case CurrencyId::XNO: return CurrencyInfo{StrXNO, SYMBOL_XNO};
 	default: {
 		mtl_trace();
 		return {QString(), QString()};
@@ -62,6 +65,7 @@ Currency JPY(double d) { return Currency { CurrencyId::JPY, d }; }
 Currency XBT(double d) { return Currency { CurrencyId::XBT, d }; }
 Currency ETH(double d) { return Currency { CurrencyId::ETH, d }; }
 Currency SEK(double d) { return Currency { CurrencyId::SEK, d }; }
+Currency XNO(double d) { return Currency { CurrencyId::XNO, d }; }
 
 ods::Currency*
 Query(const QString &country, const QString &symbol)
@@ -88,6 +92,8 @@ Query(const QString &country, const QString &symbol)
 		return new Currency(ETH(0));
 	if (symbol == SYMBOL_SEK)
 		return new Currency(SEK(0));
+	if (symbol == SYMBOL_XNO)
+		return new Currency(XNO(0));
 
 	mtl_it_happened();
 	return nullptr;
